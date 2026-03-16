@@ -1,0 +1,13 @@
+<div class="other-sports-container">
+  <h2>Other Sports</h2>
+  <p class="subtitle">Explore rankings and statistics from other sports</p>
+
+  <div class="sports-grid">
+    <div *ngFor="let sport of sports" class="sport-card" [style.border-left-color]="sport.color">
+      <div class="sport-icon">{{ sport.icon }}</div>
+      <h3>{{ sport.name }}</h3>
+      <p>{{ sport.description }}</p>
+      <button class="view-btn">View Rankings</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,96 @@
+<div class="cricket-container">
+  <h2>Cricket Rankings</h2>
+
+  <!-- Format Selector -->
+  <div class="format-selector">
+    <button
+      *ngFor="let format of ['T20', 'ODI', 'Test']"
+      [class.active]="activeFormat === format"
+      (click)="selectFormat(format)"
+    >
+      {{ format }}
+    </button>
+  </div>
+
+  <!-- Tab Selector -->
+  <div class="tab-selector">
+    <button
+      [class.active]="activeTab === 'teams'"
+      (click)="selectTab('teams')"
+    >
+      Team Rankings
+    </button>
+    <button
+      [class.active]="activeTab === 'players'"
+      (click)="selectTab('players')"
+    >
+      Player Rankings
+    </button>
+  </div>
+
+  <!-- Team Rankings Tab -->
+  <div *ngIf="activeTab === 'teams'" class="tab-content">
+    <div *ngIf="isLoading" class="loading">Loading rankings...</div>
+    <div *ngIf="!isLoading" class="rankings-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Team</th>
+            <th>Country</th>
+            <th>Points</th>
+            <th>Matches</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let team of teamRankings">
+            <td class="rank">{{ team.rank }}</td>
+            <td class="team-name">{{ team.team }}</td>
+            <td>{{ team.country }}</td>
+            <td class="points">{{ team.points }}</td>
+            <td>{{ team.matches }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Player Rankings Tab -->
+  <div *ngIf="activeTab === 'players'" class="tab-content">
+    <div class="player-type-selector">
+      <button
+        *ngFor="let type of playerTypes"
+        [class.active]="activePlayerType === type"
+        (click)="selectPlayerType(type)"
+      >
+        {{ type | uppercase }}
+      </button>
+    </div>
+
+    <div *ngIf="isLoading" class="loading">Loading rankings...</div>
+    <div *ngIf="!isLoading" class="rankings-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Player</th>
+            <th>Team</th>
+            <th>Country</th>
+            <th>Rating</th>
+            <th>Matches</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let player of playerRankings">
+            <td class="rank">{{ player.rank }}</td>
+            <td class="player-name">{{ player.player }}</td>
+            <td>{{ player.team }}</td>
+            <td>{{ player.country }}</td>
+            <td class="rating">{{ player.rating }}</td>
+            <td>{{ player.matches }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

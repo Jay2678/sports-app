@@ -1,0 +1,158 @@
+.cricket-container {
+  padding: 30px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.cricket-container h2 {
+  color: #333;
+  margin-bottom: 25px;
+  font-size: 24px;
+  border-bottom: 3px solid #1976d2;
+  padding-bottom: 10px;
+}
+
+/* Format & Tab Selectors */
+.format-selector,
+.tab-selector,
+.player-type-selector {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+}
+
+.format-selector button,
+.tab-selector button,
+.player-type-selector button {
+  padding: 10px 20px;
+  border: 2px solid #ddd;
+  background: white;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.format-selector button:hover,
+.tab-selector button:hover,
+.player-type-selector button:hover {
+  border-color: #1976d2;
+  color: #1976d2;
+}
+
+.format-selector button.active,
+.tab-selector button.active,
+.player-type-selector button.active {
+  background: #1976d2;
+  color: white;
+  border-color: #1976d2;
+}
+
+/* Tab Content */
+.tab-content {
+  margin-top: 20px;
+}
+
+.loading {
+  text-align: center;
+  padding: 40px;
+  color: #666;
+  font-size: 16px;
+}
+
+/* Rankings Table */
+.rankings-table {
+  overflow-x: auto;
+}
+
+.rankings-table table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.rankings-table thead {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.rankings-table th {
+  padding: 15px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.rankings-table td {
+  padding: 12px 15px;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+}
+
+.rankings-table tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.rankings-table tbody tr:hover {
+  background-color: #f5f5f5;
+}
+
+.rankings-table tbody tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.rank {
+  font-weight: 700;
+  color: #1976d2;
+  width: 60px;
+}
+
+.team-name,
+.player-name {
+  font-weight: 600;
+  color: #333;
+}
+
+.points,
+.rating {
+  font-weight: 600;
+  color: #d32f2f;
+}
+
+@media (max-width: 768px) {
+  .cricket-container {
+    padding: 20px;
+  }
+
+  .cricket-container h2 {
+    font-size: 20px;
+  }
+
+  .format-selector,
+  .tab-selector,
+  .player-type-selector {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .format-selector button,
+  .tab-selector button,
+  .player-type-selector button {
+    padding: 8px 16px;
+    font-size: 13px;
+  }
+
+  .rankings-table th,
+  .rankings-table td {
+    padding: 10px;
+    font-size: 12px;
+  }
+
+  .rankings-table {
+    overflow-x: auto;
+    display: block;
+  }
+}

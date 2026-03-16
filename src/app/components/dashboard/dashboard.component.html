@@ -1,0 +1,53 @@
+<div class="dashboard-container">
+  <!-- Header -->
+  <header class="dashboard-header">
+    <div class="header-left">
+      <h1>🏆 Sports Dashboard</h1>
+    </div>
+    <div class="header-right">
+      <span class="user-info">Welcome, {{ currentUser }}!</span>
+      <button class="logout-btn" (click)="logout()">Logout</button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <div class="dashboard-content">
+    <!-- Section Selector (Tiles) -->
+    <div class="section-selector">
+      <div
+        class="section-tile"
+        [class.active]="activeSection === 'cricket'"
+        (click)="selectSection('cricket')"
+      >
+        <div class="tile-icon">🏏</div>
+        <div class="tile-content">
+          <h2>Cricket</h2>
+          <p>T20, ODI & Test Rankings</p>
+        </div>
+      </div>
+
+      <div
+        class="section-tile"
+        [class.active]="activeSection === 'other'"
+        (click)="selectSection('other')"
+      >
+        <div class="tile-icon">⚽</div>
+        <div class="tile-content">
+          <h2>Other Sports</h2>
+          <p>Football, Tennis & More</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section Content -->
+    <div class="section-content">
+      <div *ngIf="activeSection === 'cricket'" class="content-panel">
+        <app-cricket></app-cricket>
+      </div>
+
+      <div *ngIf="activeSection === 'other'" class="content-panel">
+        <app-other-sports></app-other-sports>
+      </div>
+    </div>
+  </div>
+</div>
